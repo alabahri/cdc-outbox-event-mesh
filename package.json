@@ -1,0 +1,41 @@
+{
+  "name": "cdc-outbox-event-mesh",
+  "version": "1.0.0",
+  "description": "Schema-validated Change-Data-Capture (CDC) & transactional outbox event mesh with partition-ordered consumer groups, exactly-once idempotent inbox deduplication, PostgreSQL RLS + SKIP LOCKED relay, and DLQ replay.",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "bench": "tsx benchmarks/mesh-bench.ts"
+  },
+  "keywords": [
+    "cdc",
+    "outbox-pattern",
+    "event-mesh",
+    "schema-registry",
+    "idempotency",
+    "postgresql",
+    "row-level-security",
+    "typescript"
+  ],
+  "author": "Ala Bahri",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.13.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "@vitest/coverage-v8": "^3.1.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
